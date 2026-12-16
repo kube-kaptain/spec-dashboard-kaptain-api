@@ -1,0 +1,62 @@
+apiVersion: kaptain.org/dashboard-config/1.1
+
+# Every environment expected to report, the cluster it lives in, and the name
+# to show for it. Leave displayName out and its own name is shown. No two may
+# share one.
+environments:
+  run-shop-dev:    { cluster: cluster-a, displayName: Dev }
+  run-shop-test:   { cluster: cluster-b, displayName: Test }
+  run-shop-prod:   { cluster: cluster-c, displayName: Prod }
+  run-platform-a:  { cluster: cluster-a, displayName: Platform A }
+  run-platform-b:  { cluster: cluster-b, displayName: Platform B }
+  run-platform-c:  { cluster: cluster-c, displayName: Platform C }
+  run-tools:       { cluster: cluster-c }
+  # In no pipeline, so the api shows it on a tab of its own making.
+  run-sandbox:     { cluster: cluster-a, displayName: Sandbox }
+
+# One tab each. The list order is the column order.
+pipelines:
+  - id: shop
+    displayName: Shop
+    description: The shop's environments, dev through prod.
+    environments: [run-shop-dev, run-shop-test, run-shop-prod]
+  - id: platform
+    displayName: Run platforms
+    description: One run platform per cluster.
+    environments: [run-platform-a, run-platform-b, run-platform-c]
+  - id: tools
+    displayName: Tools
+    description: The tools environment. A pipeline of one.
+    environments: [run-tools]
+
+# An environment that misses this many of its own sample periods in a row is
+# out of date, and nothing it last said is shown.
+reporting:
+  outOfDateAfterPeriods: 2
+
+scoring:
+  # The band each status falls in.
+  statuses:
+    orphan: broken
+    missing: broken
+    down: broken
+    not-reachable: broken
+    unsettled: dodgy
+    environment-skipped: out-of-order
+    upgrade-available: changed
+    healthy: none
+
+  # A cell scores its band's weight times its column's position weight, and a
+  # row's priority is the sum. Bands are written least severe first.
+  strategies:
+    - id: dodgy-first
+      displayName: Dodgy above out of order
+      description: Broken, then dodgy, then out of order, then changed.
+      default: true
+      bands: [changed, out-of-order, dodgy, broken]
+      positionWeights: doubling
+    - id: order-first
+      displayName: Out of order above dodgy
+      description: Broken, then out of order, then dodgy, then changed.
+      bands: [changed, dodgy, out-of-order, broken]
+      positionWeights: doubling

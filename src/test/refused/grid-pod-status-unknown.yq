@@ -1,0 +1,1 @@
+.units[0].workloads[0].cells["run-shop-dev"].pods[0].status = "missing"

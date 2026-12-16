@@ -1,0 +1,23 @@
+apiVersion: kaptain.org/1.39
+kind: spec-check-filter-release
+metadata:
+  description: "Dashboard Kaptain api spec - JSON Schemas for what an agent pushes, the api's config, and what the api answers a UI"
+
+spec:
+  layers:
+    - layer-github-flow-strict:[1.4]
+  global:
+    release:
+      versioning:
+        maxParts: '2'
+  main:
+    specBuild:
+      type: schema
+    docker:
+      platform: linux/amd64,linux/arm64
+    hooks:
+      postDockerTests: .github/bin/verify-schemas-on-examples.bash
+  platform:
+    githubActions:
+      release:
+        verbatimFiles: 'src/examples/report-full.yaml,src/examples/report-min.yaml,src/examples/config-full.yaml,src/examples/config-min.yaml,src/examples/overview-full.yaml,src/examples/overview-min.yaml,src/examples/grid-full.yaml,src/examples/grid-min.yaml'

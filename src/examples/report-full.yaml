@@ -1,0 +1,313 @@
+apiVersion: kaptain.org/dashboard-report/1.1
+
+environment:
+  name: run-shop-test
+  shortName: shop-test
+  kind: environment
+  version: 1.8.0
+
+agent:
+  version: 1.1.0
+  samplePeriodSeconds: 60
+  retentionDays: 21
+
+observedAt: "2026-12-10T09:30:00Z"
+
+deploy:
+  state: stable
+  version: 1.8.0
+  phase: postdeploy
+  startedAt: "2026-12-09T14:02:11Z"
+  updatedAt: "2026-12-09T14:09:40Z"
+  finishedVersion: 1.8.0
+  finishedAt: "2026-12-09T14:09:40Z"
+
+units:
+  - kind: product
+    name: shop-product
+    shortName: shop
+    version: 1.4.3
+    workloads:
+      # A serving workload, all as it should be but for one pod that has
+      # restarted.
+      - kind: Deployment
+        name: shop-web
+        path: shop-product/shop-web/deployment.yaml
+        project: shop-web
+        version: 2.3.1
+        found: true
+        createdAt: "2026-09-01T08:00:00Z"
+        replicas:
+          desired: 2
+          current: 2
+          updated: 2
+          ready: 2
+          available: 2
+        settled: true
+        # Its Service took a connection on both ports.
+        services:
+          - name: shop-web
+            ports:
+              - port: 80
+                name: http
+                result: connected
+              - port: 9090
+                name: metrics
+                result: connected
+        pods:
+          - name: shop-web-7c9d5b6f4d-x2k8q
+            phase: Running
+            ready: true
+            current: true
+            restarts: 0
+            createdAt: "2026-12-09T14:05:02Z"
+            startedAt: "2026-12-09T14:05:03Z"
+            version: 2.3.1
+            resources:
+              cpu:
+                request: 250
+                limit: 1000
+                use: 180
+              memory:
+                request: 268435456
+                limit: 536870912
+                use: 301989888
+              disk:
+                request: 104857600
+                limit: 209715200
+          - name: shop-web-7c9d5b6f4d-m4t7z
+            phase: Running
+            ready: true
+            current: true
+            restarts: 4
+            lastRestartAt: "2026-12-10T08:51:17Z"
+            createdAt: "2026-12-09T14:05:40Z"
+            startedAt: "2026-12-09T14:05:41Z"
+            version: 2.3.1
+            resources:
+              cpu:
+                request: 250
+                limit: 1000
+                use: 95
+              memory:
+                request: 268435456
+                limit: 536870912
+                use: 214748364
+              disk:
+                request: 104857600
+                limit: 209715200
+
+      # Declared, and not in the namespace.
+      - kind: Deployment
+        name: shop-worker
+        path: shop-product/shop-worker/deployment.yaml
+        project: shop-worker
+        found: false
+
+      # A stateful workload with a volume.
+      - kind: StatefulSet
+        name: shop-search
+        path: shop-product/shop-search/statefulset.yaml
+        project: shop-search
+        version: 4.0.2
+        found: true
+        replicas:
+          desired: 1
+          current: 1
+          updated: 1
+          ready: 1
+          available: 1
+        settled: true
+        # Its pod is ready, and its Service refused the connection: this is
+        # what the api shows as not reachable.
+        services:
+          - name: shop-search
+            ports:
+              - port: 9200
+                result: refused
+        pods:
+          - name: shop-search-0
+            phase: Running
+            ready: true
+            current: true
+            restarts: 0
+            startedAt: "2026-11-28T10:12:00Z"
+            version: 4.0.2
+            resources:
+              cpu:
+                request: 500
+                use: 320
+              memory:
+                request: 1073741824
+                limit: 1073741824
+                use: 805306368
+              disk:
+                volume: 10737418240
+
+      # A CronJob with three runs left in the cluster, one of which failed.
+      - kind: CronJob
+        name: shop-report
+        path: shop-product/shop-report/cronjob.yaml
+        project: shop-report
+        version: 1.0.7
+        found: true
+        cronJob:
+          schedule: "0 * * * *"
+          suspended: false
+          lastScheduledAt: "2026-12-10T09:00:00Z"
+          lastSuccessfulAt: "2026-12-10T09:00:42Z"
+        jobs:
+          - name: shop-report-29422620
+            state: completed
+            active: 0
+            succeeded: 1
+            failed: 0
+            startedAt: "2026-12-10T09:00:00Z"
+            finishedAt: "2026-12-10T09:00:42Z"
+          - name: shop-report-29422560
+            state: failed
+            active: 0
+            succeeded: 0
+            failed: 1
+            startedAt: "2026-12-10T08:00:00Z"
+            finishedAt: "2026-12-10T08:00:09Z"
+          - name: shop-report-29422500
+            state: completed
+            active: 0
+            succeeded: 1
+            failed: 0
+            startedAt: "2026-12-10T07:00:00Z"
+            finishedAt: "2026-12-10T07:00:39Z"
+        pods:
+          - name: shop-report-29422620-h7q2d
+            phase: Succeeded
+            ready: false
+            restarts: 0
+            startedAt: "2026-12-10T09:00:01Z"
+            finishedAt: "2026-12-10T09:00:42Z"
+            version: 1.0.7
+            job: shop-report-29422620
+          - name: shop-report-29422560-p5n8w
+            phase: Failed
+            reason: Error
+            ready: false
+            restarts: 0
+            startedAt: "2026-12-10T08:00:01Z"
+            finishedAt: "2026-12-10T08:00:09Z"
+            version: 1.0.7
+            job: shop-report-29422560
+          - name: shop-report-29422500-z3k6b
+            phase: Succeeded
+            ready: false
+            restarts: 0
+            startedAt: "2026-12-10T07:00:01Z"
+            finishedAt: "2026-12-10T07:00:39Z"
+            version: 1.0.7
+            job: shop-report-29422500
+
+      # A Job, running again after a failed attempt.
+      - kind: Job
+        name: shop-migrate
+        path: shop-product/shop-migrate/job.yaml
+        project: shop-migrate
+        version: 1.2.0
+        found: true
+        jobs:
+          - name: shop-migrate
+            state: running
+            active: 1
+            succeeded: 0
+            failed: 1
+            startedAt: "2026-12-10T09:28:10Z"
+        # A Job can have a Service too. It is tried while a pod of the Job is
+        # ready, as here.
+        services:
+          - name: shop-migrate
+            ports:
+              - port: 8080
+                result: connected
+        pods:
+          - name: shop-migrate-t8v4c
+            phase: Running
+            ready: true
+            restarts: 0
+            startedAt: "2026-12-10T09:29:05Z"
+            version: 1.2.0
+            job: shop-migrate
+          - name: shop-migrate-b2x9n
+            phase: Failed
+            reason: Error
+            ready: false
+            restarts: 0
+            startedAt: "2026-12-10T09:28:11Z"
+            finishedAt: "2026-12-10T09:28:50Z"
+            version: 1.2.0
+            job: shop-migrate
+
+  # An app that belongs to no product, part way through a rollout.
+  - kind: app
+    name: mailer
+    version: 3.1.0
+    workloads:
+      - kind: Deployment
+        name: mailer
+        path: mailer/deployment.yaml
+        version: 3.1.0
+        found: true
+        replicas:
+          desired: 2
+          current: 3
+          updated: 2
+          ready: 2
+          available: 2
+        settled: false
+        pods:
+          - name: mailer-5f6c8d9b7-q9w2e
+            phase: Running
+            ready: true
+            current: true
+            restarts: 0
+            startedAt: "2026-12-10T09:29:20Z"
+            version: 3.1.0
+          - name: mailer-5f6c8d9b7-r4t6y
+            phase: Pending
+            reason: ContainerCreating
+            ready: false
+            current: true
+            restarts: 0
+            createdAt: "2026-12-10T09:29:51Z"
+            version: 3.1.0
+          - name: mailer-84b7c5d6f-u1i3o
+            phase: Running
+            ready: true
+            current: false
+            restarts: 0
+            startedAt: "2026-12-02T11:00:00Z"
+            version: 3.0.9
+          - name: mailer-84b7c5d6f-a5s7d
+            phase: Running
+            ready: false
+            terminating: true
+            current: false
+            restarts: 0
+            startedAt: "2026-12-02T11:00:04Z"
+            version: 3.0.9
+
+  # A bundle that declares no workload.
+  - kind: bundle
+    name: bundle-shop-network-policies
+    version: 1.1.4
+    workloads: []
+
+orphans:
+  # A pod nothing owns.
+  - kind: Pod
+    name: debug-shell
+    found: true
+    createdAt: "2026-12-10T07:44:00Z"
+    pods:
+      - name: debug-shell
+        phase: Running
+        ready: true
+        restarts: 0
+        startedAt: "2026-12-10T07:44:02Z"
