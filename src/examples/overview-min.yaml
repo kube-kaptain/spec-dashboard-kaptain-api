@@ -1,0 +1,38 @@
+apiVersion: kaptain.org/dashboard-overview/1.1
+
+at: "2026-12-10T09:30:20Z"
+
+history:
+  latest: "2026-12-10T09:30:20Z"
+
+strategy: dodgy-first
+
+strategies:
+  - id: dodgy-first
+    displayName: dodgy-first
+    default: true
+
+statuses:
+  - { id: orphan, band: broken }
+  - { id: missing, band: broken }
+  - { id: down, band: broken }
+  - { id: not-reachable, band: broken }
+  - { id: unsettled, band: dodgy }
+  - { id: environment-skipped, band: out-of-order }
+  - { id: upgrade-available, band: changed }
+  - { id: healthy, band: none }
+
+# Expected, and never heard from.
+environments:
+  - name: run-tools
+    displayName: run-tools
+    cluster: shared
+    state: no-data
+
+pipelines:
+  - id: tools
+    displayName: tools
+    ordered: true
+    environments: [run-tools]
+    worstStatus: healthy
+    workloads: 0

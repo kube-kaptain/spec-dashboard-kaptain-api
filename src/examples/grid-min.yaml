@@ -1,0 +1,29 @@
+apiVersion: kaptain.org/dashboard-grid/1.1
+
+at: "2026-12-10T09:30:20Z"
+
+# One environment by itself, expected and never heard from.
+scope:
+  kind: environment
+  id: run-tools
+  displayName: run-tools
+  ordered: false
+
+strategy:
+  id: dodgy-first
+  displayName: dodgy-first
+  bandFactor: 10
+  bands:
+    - { id: changed, weight: 10 }
+    - { id: out-of-order, weight: 100 }
+    - { id: dodgy, weight: 1000 }
+    - { id: broken, weight: 10000 }
+
+columns:
+  - environment: run-tools
+    displayName: run-tools
+    cluster: shared
+    state: no-data
+    positionWeight: 1
+
+units: []
