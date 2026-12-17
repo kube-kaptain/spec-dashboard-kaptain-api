@@ -119,6 +119,10 @@ properties:
           minLength: 1
         cluster:
           type: string
+        clusterParent:
+          type: string
+          minLength: 1
+          description: What the cluster is within, if the config says. Not there otherwise.
         state:
           type: string
           enum: [reporting, out-of-date, no-data]
