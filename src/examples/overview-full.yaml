@@ -1,4 +1,4 @@
-apiVersion: kaptain.org/dashboard-overview/1.1
+apiVersion: kaptain.org/dashboard-overview/1.2
 
 at: "2026-12-10T09:30:20Z"
 
@@ -31,6 +31,7 @@ environments:
   - name: run-shop-dev
     displayName: Dev
     cluster: cluster-a
+    clusterParent: nonprod-main
     state: reporting
     version: 1.8.1
     deploying: true
@@ -38,6 +39,7 @@ environments:
   - name: run-shop-test
     displayName: Test
     cluster: cluster-b
+    clusterParent: nonprod-main
     state: reporting
     version: 1.8.0
     deploying: false
@@ -45,6 +47,7 @@ environments:
   - name: run-shop-prod
     displayName: Prod
     cluster: cluster-c
+    clusterParent: prod-main
     state: reporting
     version: 1.7.6
     deploying: false
@@ -52,12 +55,14 @@ environments:
   - name: run-platform-a
     displayName: Platform A
     cluster: cluster-a
+    clusterParent: nonprod-main
     state: reporting
     version: 2.0.3
     lastReportAt: "2026-12-10T09:30:11Z"
   - name: run-platform-b
     displayName: Platform B
     cluster: cluster-b
+    clusterParent: nonprod-main
     # Stopped reporting over an hour ago. The version is the last it gave.
     state: out-of-date
     version: 2.0.3
@@ -65,6 +70,7 @@ environments:
   - name: run-platform-c
     displayName: Platform C
     cluster: cluster-c
+    clusterParent: prod-main
     state: reporting
     version: 2.0.3
     lastReportAt: "2026-12-10T09:30:05Z"

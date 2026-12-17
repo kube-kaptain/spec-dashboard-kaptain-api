@@ -1,15 +1,16 @@
-apiVersion: kaptain.org/dashboard-config/1.1
+apiVersion: kaptain.org/dashboard-config/1.2
 
 # Every environment expected to report, the cluster it lives in, and the name
 # to show for it. Leave displayName out and its own name is shown. No two may
-# share one.
+# share one. clusterParent is what the cluster is within, for when a cluster's
+# name alone does not say which one it is. It can be left out.
 environments:
-  run-shop-dev:    { cluster: cluster-a, displayName: Dev }
-  run-shop-test:   { cluster: cluster-b, displayName: Test }
-  run-shop-prod:   { cluster: cluster-c, displayName: Prod }
-  run-platform-a:  { cluster: cluster-a, displayName: Platform A }
-  run-platform-b:  { cluster: cluster-b, displayName: Platform B }
-  run-platform-c:  { cluster: cluster-c, displayName: Platform C }
+  run-shop-dev:    { cluster: cluster-a, clusterParent: nonprod-main, displayName: Dev }
+  run-shop-test:   { cluster: cluster-b, clusterParent: nonprod-main, displayName: Test }
+  run-shop-prod:   { cluster: cluster-c, clusterParent: prod-main, displayName: Prod }
+  run-platform-a:  { cluster: cluster-a, clusterParent: nonprod-main, displayName: Platform A }
+  run-platform-b:  { cluster: cluster-b, clusterParent: nonprod-main, displayName: Platform B }
+  run-platform-c:  { cluster: cluster-c, clusterParent: prod-main, displayName: Platform C }
   run-tools:       { cluster: cluster-c }
   # In no pipeline, so the api shows it on a tab of its own making.
   run-sandbox:     { cluster: cluster-a, displayName: Sandbox }

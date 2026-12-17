@@ -104,6 +104,10 @@ properties:
           description: The name to show. The environment's own name if the config gives none.
         cluster:
           type: string
+        clusterParent:
+          type: string
+          minLength: 1
+          description: What the cluster is within, if the config says. Not there otherwise.
         state:
           $ref: "#/$defs/environmentState"
         version:
