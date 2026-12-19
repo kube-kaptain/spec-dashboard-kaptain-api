@@ -12,13 +12,13 @@ scope:
 # Three columns weigh 1, 2 and 4, which sum to 7. The smallest power of ten
 # above 7 is 10, so each band weighs ten times the one below.
 strategy:
-  id: dodgy-first
-  displayName: Dodgy above out of order
-  description: Broken, then dodgy, then out of order, then changed.
+  id: default
+  displayName: Default
+  description: Broken, then dodgy, then out of sequence, then changed.
   bandFactor: 10
   bands:
     - { id: changed, weight: 10 }
-    - { id: out-of-order, weight: 100 }
+    - { id: out-of-sequence, weight: 100 }
     - { id: dodgy, weight: 1000 }
     - { id: broken, weight: 10000 }
 

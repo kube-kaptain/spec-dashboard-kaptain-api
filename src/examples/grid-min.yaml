@@ -10,12 +10,12 @@ scope:
   ordered: false
 
 strategy:
-  id: dodgy-first
-  displayName: dodgy-first
+  id: default
+  displayName: default
   bandFactor: 10
   bands:
     - { id: changed, weight: 10 }
-    - { id: out-of-order, weight: 100 }
+    - { id: out-of-sequence, weight: 100 }
     - { id: dodgy, weight: 1000 }
     - { id: broken, weight: 10000 }
 

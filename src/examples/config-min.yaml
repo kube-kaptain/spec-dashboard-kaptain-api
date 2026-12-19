@@ -1,4 +1,4 @@
-apiVersion: kaptain.org/dashboard-config/1.2
+apiVersion: kaptain.org/dashboard-config/1.3
 
 environments:
   run-tools: { cluster: shared }
@@ -6,19 +6,3 @@ environments:
 pipelines:
   - id: tools
     environments: [run-tools]
-
-scoring:
-  statuses:
-    orphan: broken
-    missing: broken
-    down: broken
-    not-reachable: broken
-    unsettled: dodgy
-    environment-skipped: out-of-order
-    upgrade-available: changed
-    healthy: none
-  strategies:
-    - id: dodgy-first
-      default: true
-      bands: [changed, out-of-order, dodgy, broken]
-      positionWeights: doubling
