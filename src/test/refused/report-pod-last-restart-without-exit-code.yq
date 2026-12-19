@@ -1,0 +1,1 @@
+del(.units[0].workloads[0].pods[1].lastRestart.exitCode)

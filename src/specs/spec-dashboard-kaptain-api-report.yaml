@@ -413,6 +413,8 @@ $defs:
       lastRestartAt:
         $ref: "#/$defs/timestamp"
         description: When a container of the pod last restarted. Not there if none has.
+      lastRestart:
+        $ref: "#/$defs/lastRestart"
       createdAt:
         $ref: "#/$defs/timestamp"
       startedAt:
@@ -459,6 +461,44 @@ $defs:
                 type: integer
                 minimum: 0
                 description: The size asked for by the pod's volume claims, summed.
+
+  lastRestart:
+    type: object
+    additionalProperties: false
+    required: [container, exitCode]
+    description: >
+      How the run before a pod's most recent restart ended, as the status of
+      the container that restarted last gives it. Not there if no container
+      has restarted. Kubernetes keeps this for the last restart only.
+    properties:
+      container:
+        type: string
+        minLength: 1
+        description: The container that restarted.
+      reason:
+        type: string
+        minLength: 1
+        description: Why it ended, for example OOMKilled, Error or Completed.
+      exitCode:
+        type: integer
+        description: The exit code of the run that ended.
+      signal:
+        type: integer
+        minimum: 1
+        description: The signal that ended it, where one did.
+      startedAt:
+        $ref: "#/$defs/timestamp"
+        description: When the run that ended had started.
+      finishedAt:
+        $ref: "#/$defs/timestamp"
+        description: When it ended.
+      message:
+        type: string
+        minLength: 1
+        maxLength: 4096
+        description: >
+          The container's termination message. Sent only where the agent is
+          set to send it and the container left one.
 
   resource:
     type: object

@@ -1,0 +1,1 @@
+del(.units[1].workloads[0].cells["run-shop-test"].pods[1].lastRestart.container)
