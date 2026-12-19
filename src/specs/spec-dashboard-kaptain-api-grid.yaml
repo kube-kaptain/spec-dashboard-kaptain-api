@@ -472,6 +472,8 @@ $defs:
         minimum: 0
       lastRestartAt:
         $ref: "#/$defs/timestamp"
+      lastRestart:
+        $ref: "#/$defs/lastRestart"
       startedAt:
         $ref: "#/$defs/timestamp"
       finishedAt:
@@ -508,6 +510,43 @@ $defs:
               volume:
                 type: integer
                 minimum: 0
+
+  lastRestart:
+    type: object
+    additionalProperties: false
+    required: [container, exitCode]
+    description: >
+      How the run before the pod's most recent restart ended, as its
+      environment reported it. Not there if no container has restarted.
+    properties:
+      container:
+        type: string
+        minLength: 1
+        description: The container that restarted.
+      reason:
+        type: string
+        minLength: 1
+        description: Why it ended, for example OOMKilled, Error or Completed.
+      exitCode:
+        type: integer
+        description: The exit code of the run that ended.
+      signal:
+        type: integer
+        minimum: 1
+        description: The signal that ended it, where one did.
+      startedAt:
+        $ref: "#/$defs/timestamp"
+        description: When the run that ended had started.
+      finishedAt:
+        $ref: "#/$defs/timestamp"
+        description: When it ended.
+      message:
+        type: string
+        minLength: 1
+        maxLength: 4096
+        description: >
+          The container's termination message, where its environment's agent
+          sends them and the container left one.
 
   resource:
     type: object

@@ -1,0 +1,1 @@
+.units[0].workloads[0].pods[1].lastRestart.finishedAt = "this morning"
