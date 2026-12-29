@@ -144,8 +144,8 @@ properties:
         useReadAt:
           $ref: "#/$defs/timestamp"
           description: >
-            When the CPU and memory use given for this environment's pods was
-            read. Not there if no use is given for any of them.
+            When the CPU, memory and disk use given for this environment's
+            pods was read. Not there if no use is given for any of them.
         useIsCurrent:
           type: boolean
           description: >
@@ -513,7 +513,11 @@ $defs:
           disk:
             type: object
             additionalProperties: false
-            description: In bytes. Use is not collected in this version.
+            description: >
+              In bytes. Request, limit and use are the pod's ephemeral
+              storage. Volume and volume use are its volume claims. Use of
+              either kind is not there where the environment's agent does
+              not send it.
             properties:
               request:
                 type: integer
@@ -521,7 +525,13 @@ $defs:
               limit:
                 type: integer
                 minimum: 0
+              use:
+                type: integer
+                minimum: 0
               volume:
+                type: integer
+                minimum: 0
+              volumeUse:
                 type: integer
                 minimum: 0
 

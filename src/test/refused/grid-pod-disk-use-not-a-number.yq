@@ -1,0 +1,1 @@
+.units[1].workloads[0].cells["run-shop-test"].pods[0].resources.disk.use = "30Mi"
