@@ -1,0 +1,33 @@
+apiVersion: kaptain.org/dashboard-timeline/1.4
+
+from: "2026-12-10T08:30:20Z"
+to: "2026-12-10T09:30:20Z"
+
+# One environment by itself, expected and never heard from: one point, with
+# nothing in it.
+scope:
+  kind: environment
+  id: run-tools
+  displayName: run-tools
+  ordered: false
+
+strategy:
+  id: default
+  displayName: default
+  bandFactor: 10
+  bands:
+    - { id: changed, weight: 10 }
+    - { id: out-of-sequence, weight: 100 }
+    - { id: dodgy, weight: 1000 }
+    - { id: broken, weight: 10000 }
+
+environments: [run-tools]
+
+points:
+  - at: "2026-12-10T08:30:20Z"
+    reporting: 0
+    pods: 0
+    priority: { highest: 0, sum: 0, rows: 0 }
+    bands: {}
+
+deploys: []

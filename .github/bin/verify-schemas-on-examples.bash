@@ -27,7 +27,7 @@
 
 set -euo pipefail
 
-DOCUMENTS="report config overview grid changes"
+DOCUMENTS="report config overview grid changes timeline"
 
 SCHEMA_VALIDATION_COMMAND="${SCHEMA_VALIDATION_COMMAND:?SCHEMA_VALIDATION_COMMAND is required - provided by the build}"
 OUTPUT_SUB_PATH="${OUTPUT_SUB_PATH:?OUTPUT_SUB_PATH is required}"

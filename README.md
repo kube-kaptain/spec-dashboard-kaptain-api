@@ -14,6 +14,7 @@ the api answers a UI.
 | `spec-dashboard-kaptain-api-overview`  | The frame around the grid: tabs, environments, priority rules, the span of history | api | UI |
 | `spec-dashboard-kaptain-api-grid`      | One tab at one moment: columns, rows, cells and pods, with statuses and priorities | api | UI |
 | `spec-dashboard-kaptain-api-changes`   | One tab over a window: each moment something changed, and what it changed from and to | api | UI, and anything else reading history |
+| `spec-dashboard-kaptain-api-timeline`  | One tab over a window, for drawing: its pods and its score each time either changed, and its deploys | api | UI |
 
 Each document names the schema version it was written to in its `apiVersion`,
 for example `kaptain.org/dashboard-report/1.1`.
@@ -48,15 +49,17 @@ they are listed here so the two sides agree.
 | `GET`  | `/api/v1/environments/{environment}/grid`            | grid           | UI     |
 | `GET`  | `/api/v1/pipelines/{pipeline}/changes`               | changes        | UI     |
 | `GET`  | `/api/v1/environments/{environment}/changes`         | changes        | UI     |
+| `GET`  | `/api/v1/pipelines/{pipeline}/timeline`              | timeline       | UI     |
+| `GET`  | `/api/v1/environments/{environment}/timeline`        | timeline       | UI     |
 
 - **`at`**, on overview and grid: the moment to show, as an RFC 3339 time.
   Left out, it is now.
-- **`from`** and **`to`**, on changes: the window, as RFC 3339 times. `from`
-  has to be given. `to` left out is now. A change at exactly `from` is not
-  included, so an answer that stopped short is carried on by asking again
-  from its `next`.
-- **`strategy`**, on overview, grid and changes: the id of the priority
-  rule. Left out, it is the default.
+- **`from`** and **`to`**, on changes and timeline: the window, as RFC 3339
+  times. `from` has to be given. `to` left out is now. An answer that
+  stopped short is carried on by asking again from its `next`. A change at
+  exactly `from` is not included. A timeline's first point is at `from`.
+- **`strategy`**, on overview, grid, changes and timeline: the id of the
+  priority rule. Left out, it is the default.
 - **Agents push under `/api/v1/ingest`** so that a gateway can route that
   prefix by itself. A browser sign-in enforced at the gateway cannot apply to
   an agent, which presents a token instead.
