@@ -1,0 +1,138 @@
+apiVersion: kaptain.org/dashboard-changes/1.4
+
+# The morning that led to the full grid example.
+from: "2026-12-10T06:00:00Z"
+to: "2026-12-10T09:30:20Z"
+
+scope:
+  kind: pipeline
+  id: shop
+  displayName: Shop
+  description: The shop's environments, dev through prod.
+  ordered: true
+
+strategy: default
+
+changes:
+  # A deploy begins in dev. Nothing on the grid's rows has moved yet.
+  - at: "2026-12-10T06:10:02Z"
+    environments:
+      - environment: run-shop-dev
+        deploy:
+          from:
+            state: stable
+            version: 1.8.0
+            finishedVersion: 1.8.0
+            finishedAt: "2026-12-08T11:02:10Z"
+          to:
+            state: deploying
+            version: 1.8.1
+            startedAt: "2026-12-10T06:10:00Z"
+
+  # It finishes. The report that showed it was made four seconds after the
+  # deploy's own record of finishing.
+  - at: "2026-12-10T06:16:35Z"
+    environments:
+      - environment: run-shop-dev
+        version: { from: 1.8.0, to: 1.8.1 }
+        deploy:
+          from:
+            state: deploying
+            version: 1.8.1
+            startedAt: "2026-12-10T06:10:00Z"
+          to:
+            state: stable
+            version: 1.8.1
+            phase: postdeploy
+            startedAt: "2026-12-10T06:10:00Z"
+            finishedVersion: 1.8.1
+            finishedAt: "2026-12-10T06:16:31Z"
+
+  # Someone starts a pod by hand in dev. The orphan set and its cell were
+  # not there before, so nothing has a from.
+  - at: "2026-12-10T07:42:02Z"
+    units:
+      - id: orphans
+        kind: orphan-set
+        name: orphans
+        cells:
+          run-shop-dev:
+            status: { to: orphan }
+            workloads: { to: { total: 1, healthy: 0 } }
+        workloads:
+          - id: orphans/Pod/debug-shell
+            kind: Pod
+            name: debug-shell
+            cells:
+              run-shop-dev:
+                status: { to: orphan }
+
+  # Prod's reports stop, and its last one stops counting. Its cells go with
+  # it and are not listed.
+  - at: "2026-12-10T08:19:48Z"
+    environments:
+      - environment: run-shop-prod
+        state: { from: reporting, to: out-of-date }
+
+  - at: "2026-12-10T08:26:48Z"
+    environments:
+      - environment: run-shop-prod
+        state: { from: out-of-date, to: reporting }
+
+  # A container in test restarts. The workload's cell changes, and its
+  # product's with it.
+  - at: "2026-12-10T08:52:00Z"
+    units:
+      - id: shop-product
+        kind: product
+        name: shop
+        fullName: shop-product
+        cells:
+          run-shop-test:
+            status: { from: healthy, to: unsettled }
+            workloads: { from: { total: 2, healthy: 2 }, to: { total: 2, healthy: 1 } }
+        workloads:
+          - id: shop-product/Deployment/shop-web
+            kind: Deployment
+            name: shop-web
+            cells:
+              run-shop-test:
+                status: { from: healthy, to: unsettled }
+                replicas: { from: { desired: 2, ready: 2 }, to: { desired: 2, ready: 1 } }
+                restarts: { from: 3, to: 4 }
+
+  # It is ready again. Its status is as it was, so only the count is here.
+  - at: "2026-12-10T08:53:00Z"
+    units:
+      - id: shop-product
+        kind: product
+        name: shop
+        fullName: shop-product
+        workloads:
+          - id: shop-product/Deployment/shop-web
+            kind: Deployment
+            name: shop-web
+            cells:
+              run-shop-test:
+                replicas: { from: { desired: 2, ready: 1 }, to: { desired: 2, ready: 2 } }
+
+  # A pod of test's is replaced by another just like it. No cell differs.
+  - at: "2026-12-10T09:05:00Z"
+
+  # A run of test's CronJob fails.
+  - at: "2026-12-10T09:14:00Z"
+    units:
+      - id: shop-product
+        kind: product
+        name: shop
+        fullName: shop-product
+        cells:
+          run-shop-test:
+            workloads: { from: { total: 2, healthy: 1 }, to: { total: 2, healthy: 0 } }
+        workloads:
+          - id: shop-product/CronJob/shop-report
+            kind: CronJob
+            name: shop-report
+            cells:
+              run-shop-test:
+                status: { from: healthy, to: unsettled }

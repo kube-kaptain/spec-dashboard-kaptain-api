@@ -1,0 +1,1 @@
+del(.changes[3].environments[0].state)

@@ -111,6 +111,9 @@ properties:
       type: object
       additionalProperties: false
       required: [environment, displayName, cluster, state, positionWeight]
+      dependentRequired:
+        useReadAt: [useIsCurrent]
+        useIsCurrent: [useReadAt]
       properties:
         environment:
           $ref: "#/$defs/environmentName"
@@ -138,6 +141,17 @@ properties:
           description: The version of the environment's declaration deployed at the moment shown.
         lastReportAt:
           $ref: "#/$defs/timestamp"
+        useReadAt:
+          $ref: "#/$defs/timestamp"
+          description: >
+            When the CPU, memory and disk use given for this environment's
+            pods was read. Not there if no use is given for any of them.
+        useIsCurrent:
+          type: boolean
+          description: >
+            Whether that reading is the one that held at the moment shown.
+            False means the use is from another time, the one useReadAt
+            gives, and whatever shows it should say so.
         deploy:
           type: object
           additionalProperties: false
@@ -499,7 +513,11 @@ $defs:
           disk:
             type: object
             additionalProperties: false
-            description: In bytes. Use is not collected in this version.
+            description: >
+              In bytes. Request, limit and use are the pod's ephemeral
+              storage. Volume and volume use are its volume claims. Use of
+              either kind is not there where the environment's agent does
+              not send it.
             properties:
               request:
                 type: integer
@@ -507,7 +525,13 @@ $defs:
               limit:
                 type: integer
                 minimum: 0
+              use:
+                type: integer
+                minimum: 0
               volume:
+                type: integer
+                minimum: 0
+              volumeUse:
                 type: integer
                 minimum: 0
 

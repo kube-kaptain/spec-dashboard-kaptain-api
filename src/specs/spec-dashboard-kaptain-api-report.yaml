@@ -37,7 +37,7 @@ properties:
     pattern: "^kaptain\\.org/dashboard-report/[0-9]+\\.[0-9]+$"
     description: >
       kaptain.org/dashboard-report/ followed by the version of this schema the
-      report was written to, for example kaptain.org/dashboard-report/1.1.
+      report was written to, for example kaptain.org/dashboard-report/${Version}.
 
   environment:
     type: object
@@ -448,8 +448,10 @@ $defs:
             type: object
             additionalProperties: false
             description: >
-              In bytes. Request and limit are the pod's ephemeral storage.
-              Use is not collected in this version.
+              In bytes. Request, limit and use are the pod's ephemeral
+              storage. Volume and volume use are its volume claims. Use of
+              either kind is known only to the pod's node, and is left out
+              where the agent is not set to ask the node or could not.
             properties:
               request:
                 type: integer
@@ -457,10 +459,20 @@ $defs:
               limit:
                 type: integer
                 minimum: 0
+              use:
+                type: integer
+                minimum: 0
+                description: >
+                  Current use of ephemeral storage: what the pod's containers
+                  have written, their logs, and its scratch volumes.
               volume:
                 type: integer
                 minimum: 0
                 description: The size asked for by the pod's volume claims, summed.
+              volumeUse:
+                type: integer
+                minimum: 0
+                description: Current use of the volumes of the pod's volume claims, summed.
 
   lastRestart:
     type: object
