@@ -1,0 +1,20 @@
+apiVersion: kaptain.org/dashboard-use/1.4
+
+from: "2026-12-10T08:30:20Z"
+to: "2026-12-10T09:30:20Z"
+
+environment: run-shop-dev
+
+# A pod that sets no request and no limit, in an hour when nothing could be
+# read of its use.
+subject:
+  kind: pod
+  name: debug-shell
+
+periodSeconds: 60
+
+samples: []
+
+bounds:
+  - at: "2026-12-10T08:30:20Z"
+    pods: 1

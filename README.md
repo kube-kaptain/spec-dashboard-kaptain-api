@@ -15,6 +15,7 @@ the api answers a UI.
 | `spec-dashboard-kaptain-api-grid`      | One tab at one moment: columns, rows, cells and pods, with statuses and priorities | api | UI |
 | `spec-dashboard-kaptain-api-changes`   | One tab over a window: each moment something changed, and what it changed from and to | api | UI, and anything else reading history |
 | `spec-dashboard-kaptain-api-timeline`  | One tab over a window, for drawing: its pods and its score each time either changed, and its deploys | api | UI |
+| `spec-dashboard-kaptain-api-use`       | One pod or one workload over a window: its CPU, memory and disk use as samples, its requests and limits as steps | api | UI |
 
 Each document names the schema version it was written to in its `apiVersion`,
 for example `kaptain.org/dashboard-report/1.1`.
@@ -40,24 +41,29 @@ are RFC 3339, in UTC.
 The api serves everything under `/api`. These are not part of the schemas;
 they are listed here so the two sides agree.
 
-| Method | Path                                                 | Body or answer | Caller |
-|--------|------------------------------------------------------|----------------|--------|
-| `POST` | `/api/v1/ingest/environments/{environment}/reports`  | report         | agent  |
-| `GET`  | `/api/v1/config`                                     | config         | UI     |
-| `GET`  | `/api/v1/overview`                                   | overview       | UI     |
-| `GET`  | `/api/v1/pipelines/{pipeline}/grid`                  | grid           | UI     |
-| `GET`  | `/api/v1/environments/{environment}/grid`            | grid           | UI     |
-| `GET`  | `/api/v1/pipelines/{pipeline}/changes`               | changes        | UI     |
-| `GET`  | `/api/v1/environments/{environment}/changes`         | changes        | UI     |
-| `GET`  | `/api/v1/pipelines/{pipeline}/timeline`              | timeline       | UI     |
-| `GET`  | `/api/v1/environments/{environment}/timeline`        | timeline       | UI     |
+| Method | Path                                                             | Body or answer | Caller |
+|--------|------------------------------------------------------------------|----------------|--------|
+| `POST` | `/api/v1/ingest/environments/{environment}/reports`              | report         | agent  |
+| `GET`  | `/api/v1/config`                                                 | config         | UI     |
+| `GET`  | `/api/v1/overview`                                               | overview       | UI     |
+| `GET`  | `/api/v1/pipelines/{pipeline}/grid`                              | grid           | UI     |
+| `GET`  | `/api/v1/environments/{environment}/grid`                        | grid           | UI     |
+| `GET`  | `/api/v1/pipelines/{pipeline}/changes`                           | changes        | UI     |
+| `GET`  | `/api/v1/environments/{environment}/changes`                     | changes        | UI     |
+| `GET`  | `/api/v1/pipelines/{pipeline}/timeline`                          | timeline       | UI     |
+| `GET`  | `/api/v1/environments/{environment}/timeline`                    | timeline       | UI     |
+| `GET`  | `/api/v1/environments/{environment}/pods/{pod}/use`              | use            | UI     |
+| `GET`  | `/api/v1/environments/{environment}/workloads/{kind}/{name}/use` | use            | UI     |
 
 - **`at`**, on overview and grid: the moment to show, as an RFC 3339 time.
   Left out, it is now.
-- **`from`** and **`to`**, on changes and timeline: the window, as RFC 3339
-  times. `from` has to be given. `to` left out is now. An answer that
-  stopped short is carried on by asking again from its `next`. A change at
+- **`from`** and **`to`**, on changes, timeline and use: the window, as RFC
+  3339 times. `from` has to be given. `to` left out is now.
+- **Changes and timeline can stop short of the window's end.** Such an
+  answer has a `next`, and asking again from it carries on. A change at
   exactly `from` is not included. A timeline's first point is at `from`.
+- **Use never stops short.** For a wide window the api gathers readings into
+  longer spans, and says how long in `periodSeconds`.
 - **`strategy`**, on overview, grid, changes and timeline: the id of the
   priority rule. Left out, it is the default.
 - **Agents push under `/api/v1/ingest`** so that a gateway can route that

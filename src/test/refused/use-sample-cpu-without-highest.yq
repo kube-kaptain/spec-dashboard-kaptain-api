@@ -1,0 +1,1 @@
+del(.samples[0].cpu.highest)
