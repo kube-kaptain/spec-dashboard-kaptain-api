@@ -111,6 +111,9 @@ properties:
       type: object
       additionalProperties: false
       required: [environment, displayName, cluster, state, positionWeight]
+      dependentRequired:
+        useReadAt: [useIsCurrent]
+        useIsCurrent: [useReadAt]
       properties:
         environment:
           $ref: "#/$defs/environmentName"
@@ -138,6 +141,17 @@ properties:
           description: The version of the environment's declaration deployed at the moment shown.
         lastReportAt:
           $ref: "#/$defs/timestamp"
+        useReadAt:
+          $ref: "#/$defs/timestamp"
+          description: >
+            When the CPU and memory use given for this environment's pods was
+            read. Not there if no use is given for any of them.
+        useIsCurrent:
+          type: boolean
+          description: >
+            Whether that reading is the one that held at the moment shown.
+            False means the use is from another time, the one useReadAt
+            gives, and whatever shows it should say so.
         deploy:
           type: object
           additionalProperties: false
