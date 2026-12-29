@@ -1,4 +1,4 @@
-apiVersion: kaptain.org/dashboard-config/1.3
+apiVersion: kaptain.org/dashboard-config/1.4
 
 # Every environment expected to report, the cluster it lives in, and the name
 # to show for it. Leave displayName out and its own name is shown. No two may

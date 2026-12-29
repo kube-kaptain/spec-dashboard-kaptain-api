@@ -37,7 +37,7 @@ properties:
     pattern: "^kaptain\\.org/dashboard-report/[0-9]+\\.[0-9]+$"
     description: >
       kaptain.org/dashboard-report/ followed by the version of this schema the
-      report was written to, for example kaptain.org/dashboard-report/1.1.
+      report was written to, for example kaptain.org/dashboard-report/${Version}.
 
   environment:
     type: object

@@ -1,4 +1,4 @@
-apiVersion: kaptain.org/dashboard-report/1.1
+apiVersion: kaptain.org/dashboard-report/1.4
 
 environment:
   name: run-shop-test

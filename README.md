@@ -18,7 +18,7 @@ the api answers a UI.
 | `spec-dashboard-kaptain-api-use`       | One pod or one workload over a window: its CPU, memory and disk use as samples, its requests and limits as steps | api | UI |
 
 Each document names the schema version it was written to in its `apiVersion`,
-for example `kaptain.org/dashboard-report/1.1`.
+for example `kaptain.org/dashboard-report/1.4`.
 
 Two rules shape them:
 
@@ -123,5 +123,5 @@ the schema to refuse the result.
 Validate a document against a released schema:
 
 ```bash
-check-jsonschema --schemafile spec-dashboard-kaptain-api-report-1.1.yaml report.yaml
+check-jsonschema --schemafile spec-dashboard-kaptain-api-report-1.4.yaml report.yaml
 ```
