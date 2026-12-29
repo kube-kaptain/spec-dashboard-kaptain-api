@@ -1,0 +1,16 @@
+apiVersion: kaptain.org/dashboard-changes/1.4
+
+from: "2026-12-10T08:30:20Z"
+to: "2026-12-10T09:30:20Z"
+
+# One environment by itself, expected and never heard from: an hour in which
+# nothing changed.
+scope:
+  kind: environment
+  id: run-tools
+  displayName: run-tools
+  ordered: false
+
+strategy: default
+
+changes: []

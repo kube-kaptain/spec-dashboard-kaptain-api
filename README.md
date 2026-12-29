@@ -13,6 +13,7 @@ the api answers a UI.
 | `spec-dashboard-kaptain-api-config`    | The expected environments, the pipelines they form, and the scoring   | whoever runs the dashboard | api, and a UI's "show pipeline configuration" view |
 | `spec-dashboard-kaptain-api-overview`  | The frame around the grid: tabs, environments, priority rules, the span of history | api | UI |
 | `spec-dashboard-kaptain-api-grid`      | One tab at one moment: columns, rows, cells and pods, with statuses and priorities | api | UI |
+| `spec-dashboard-kaptain-api-changes`   | One tab over a window: each moment something changed, and what it changed from and to | api | UI, and anything else reading history |
 
 Each document names the schema version it was written to in its `apiVersion`,
 for example `kaptain.org/dashboard-report/1.1`.
@@ -45,11 +46,17 @@ they are listed here so the two sides agree.
 | `GET`  | `/api/v1/overview`                                   | overview       | UI     |
 | `GET`  | `/api/v1/pipelines/{pipeline}/grid`                  | grid           | UI     |
 | `GET`  | `/api/v1/environments/{environment}/grid`            | grid           | UI     |
+| `GET`  | `/api/v1/pipelines/{pipeline}/changes`               | changes        | UI     |
+| `GET`  | `/api/v1/environments/{environment}/changes`         | changes        | UI     |
 
 - **`at`**, on overview and grid: the moment to show, as an RFC 3339 time.
   Left out, it is now.
-- **`strategy`**, on overview and grid: the id of the priority rule. Left
-  out, it is the default.
+- **`from`** and **`to`**, on changes: the window, as RFC 3339 times. `from`
+  has to be given. `to` left out is now. A change at exactly `from` is not
+  included, so an answer that stopped short is carried on by asking again
+  from its `next`.
+- **`strategy`**, on overview, grid and changes: the id of the priority
+  rule. Left out, it is the default.
 - **Agents push under `/api/v1/ingest`** so that a gateway can route that
   prefix by itself. A browser sign-in enforced at the gateway cannot apply to
   an agent, which presents a token instead.
