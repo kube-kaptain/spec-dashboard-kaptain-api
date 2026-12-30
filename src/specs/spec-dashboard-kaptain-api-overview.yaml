@@ -4,7 +4,8 @@
 # Dashboard Overview Schema - what a UI needs before it shows any grid
 #
 # The frame around the grid at one moment: the tabs and how each stands, the
-# environments, the priority rules on offer, and how far back history goes.
+# environments, and the priority rules on offer. One of now also says how
+# far back history goes.
 #
 # Token substitution: ${Version} is replaced at build time.
 
@@ -13,14 +14,12 @@ $id: "https://kaptain.org/schemas/dashboard-kaptain-api/overview/${Version}"
 title: "Kaptain Dashboard Overview v${Version}"
 description: >
   The dashboard api's answer to "what is there to show": pipelines with their
-  worst status, environments, priority rules and the span of history, as of
-  one moment.
+  worst status, environments and priority rules, as of one moment.
 type: object
 additionalProperties: false
 required:
   - apiVersion
   - at
-  - history
   - strategy
   - strategies
   - statuses
@@ -40,7 +39,11 @@ properties:
     type: object
     additionalProperties: false
     required: [latest]
-    description: The span a reader can look back over.
+    description: >
+      The span a reader can look back over, as it is now. Only in an
+      overview of now. One of a moment the caller named leaves it out: it is
+      not of that moment, and everything else here is. The history document
+      says the same, whenever it is asked for.
     properties:
       earliest:
         $ref: "#/$defs/timestamp"

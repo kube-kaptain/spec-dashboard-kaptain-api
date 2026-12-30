@@ -1,4 +1,4 @@
-apiVersion: kaptain.org/dashboard-changes/1.4
+apiVersion: kaptain.org/dashboard-changes/1.5
 
 # The morning that led to the full grid example.
 from: "2026-12-10T06:00:00Z"

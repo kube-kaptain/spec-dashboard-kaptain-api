@@ -1,9 +1,7 @@
-apiVersion: kaptain.org/dashboard-overview/1.4
+apiVersion: kaptain.org/dashboard-overview/1.5
 
+# Of a moment the caller named, so it does not say how far history goes.
 at: "2026-12-10T09:30:20Z"
-
-history:
-  latest: "2026-12-10T09:30:20Z"
 
 strategy: default
 

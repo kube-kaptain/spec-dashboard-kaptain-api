@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Kaptain contributors (Fred Cooke)
+#
+# Dashboard History Schema - how far back there is anything to show
+#
+# The span a reader can look back over, as it is when asked. It is of now
+# and of nothing else, so it is asked for by itself: an overview or a grid
+# of a past moment never changes, and this does with every minute.
+#
+# Token substitution: ${Version} is replaced at build time.
+
+$schema: "https://json-schema.org/draft/2020-12/schema"
+$id: "https://kaptain.org/schemas/dashboard-kaptain-api/history/${Version}"
+title: "Kaptain Dashboard History v${Version}"
+description: >
+  The dashboard api's answer to "how far back can a reader look": the oldest
+  moment there is data for, and now.
+type: object
+additionalProperties: false
+required:
+  - apiVersion
+  - latest
+
+properties:
+  apiVersion:
+    type: string
+    pattern: "^kaptain\\.org/dashboard-history/[0-9]+\\.[0-9]+$"
+
+  earliest:
+    $ref: "#/$defs/timestamp"
+    description: The oldest moment any environment still has data for. Not there if none has reported.
+
+  latest:
+    $ref: "#/$defs/timestamp"
+    description: Now, by the api's clock.
+
+$defs:
+  timestamp:
+    type: string
+    format: date-time
+    # A validator need not hold a value to its format, so the pattern does.
+    pattern: '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$'
+    description: An RFC 3339 time, in UTC.

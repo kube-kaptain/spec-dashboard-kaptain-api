@@ -1,4 +1,4 @@
-apiVersion: kaptain.org/dashboard-use/1.4
+apiVersion: kaptain.org/dashboard-use/1.5
 
 # The last hour of the full report example's shop-search: a stateful
 # workload, each pod with a volume claim of 10Gi.

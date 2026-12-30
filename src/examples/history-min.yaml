@@ -1,0 +1,4 @@
+apiVersion: kaptain.org/dashboard-history/1.5
+
+# Nothing has reported yet: there is only now.
+latest: "2026-12-10T09:30:20Z"
