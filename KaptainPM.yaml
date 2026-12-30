@@ -20,4 +20,4 @@ spec:
   platform:
     githubActions:
       release:
-        verbatimFiles: 'src/examples/report-full.yaml,src/examples/report-min.yaml,src/examples/config-full.yaml,src/examples/config-min.yaml,src/examples/overview-full.yaml,src/examples/overview-min.yaml,src/examples/grid-full.yaml,src/examples/grid-min.yaml,src/examples/changes-full.yaml,src/examples/changes-min.yaml,src/examples/timeline-full.yaml,src/examples/timeline-min.yaml,src/examples/use-full.yaml,src/examples/use-min.yaml'
+        verbatimFiles: 'src/examples/report-full.yaml,src/examples/report-min.yaml,src/examples/config-full.yaml,src/examples/config-min.yaml,src/examples/overview-full.yaml,src/examples/overview-min.yaml,src/examples/history-full.yaml,src/examples/history-min.yaml,src/examples/grid-full.yaml,src/examples/grid-min.yaml,src/examples/changes-full.yaml,src/examples/changes-min.yaml,src/examples/timeline-full.yaml,src/examples/timeline-min.yaml,src/examples/use-full.yaml,src/examples/use-min.yaml'

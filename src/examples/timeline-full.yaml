@@ -1,4 +1,4 @@
-apiVersion: kaptain.org/dashboard-timeline/1.4
+apiVersion: kaptain.org/dashboard-timeline/1.5
 
 # The same morning as the full changes example, ending as the full grid
 # example stands.

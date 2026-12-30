@@ -11,14 +11,15 @@ the api answers a UI.
 |----------------------------------------|-----------------------------------------------------------------------|------------|---------|
 | `spec-dashboard-kaptain-api-report`    | Everything one agent saw in its environment at one moment             | agent      | api     |
 | `spec-dashboard-kaptain-api-config`    | The expected environments, the pipelines they form, and the scoring   | whoever runs the dashboard | api, and a UI's "show pipeline configuration" view |
-| `spec-dashboard-kaptain-api-overview`  | The frame around the grid: tabs, environments, priority rules, the span of history | api | UI |
+| `spec-dashboard-kaptain-api-overview`  | The frame around the grid: tabs, environments, priority rules, and of now the span of history | api | UI |
+| `spec-dashboard-kaptain-api-history`   | The span of history as it is now: the oldest moment there is data for, and the api's clock | api | UI |
 | `spec-dashboard-kaptain-api-grid`      | One tab at one moment: columns, rows, cells and pods, with statuses and priorities | api | UI |
 | `spec-dashboard-kaptain-api-changes`   | One tab over a window: each moment something changed, and what it changed from and to | api | UI, and anything else reading history |
 | `spec-dashboard-kaptain-api-timeline`  | One tab over a window, for drawing: its pods and its score each time either changed, and its deploys | api | UI |
 | `spec-dashboard-kaptain-api-use`       | One pod or one workload over a window: its CPU, memory and disk use as samples, its requests and limits as steps | api | UI |
 
 Each document names the schema version it was written to in its `apiVersion`,
-for example `kaptain.org/dashboard-report/1.4`.
+for example `kaptain.org/dashboard-report/1.5`.
 
 Two rules shape them:
 
@@ -46,6 +47,7 @@ they are listed here so the two sides agree.
 | `POST` | `/api/v1/ingest/environments/{environment}/reports`              | report         | agent  |
 | `GET`  | `/api/v1/config`                                                 | config         | UI     |
 | `GET`  | `/api/v1/overview`                                               | overview       | UI     |
+| `GET`  | `/api/v1/history`                                                | history        | UI     |
 | `GET`  | `/api/v1/pipelines/{pipeline}/grid`                              | grid           | UI     |
 | `GET`  | `/api/v1/environments/{environment}/grid`                        | grid           | UI     |
 | `GET`  | `/api/v1/pipelines/{pipeline}/changes`                           | changes        | UI     |
@@ -57,6 +59,9 @@ they are listed here so the two sides agree.
 
 - **`at`**, on overview and grid: the moment to show, as an RFC 3339 time.
   Left out, it is now.
+- **An overview says how far history goes only when it is of now.** With
+  `at` given, everything in it is of that moment, and `history` is left
+  out. History takes no `at`: it is always of now.
 - **`from`** and **`to`**, on changes, timeline and use: the window, as RFC
   3339 times. `from` has to be given. `to` left out is now.
 - **Changes and timeline can stop short of the window's end.** Such an
@@ -123,5 +128,5 @@ the schema to refuse the result.
 Validate a document against a released schema:
 
 ```bash
-check-jsonschema --schemafile spec-dashboard-kaptain-api-report-1.4.yaml report.yaml
+check-jsonschema --schemafile spec-dashboard-kaptain-api-report-1.5.yaml report.yaml
 ```
